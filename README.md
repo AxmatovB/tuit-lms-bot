@@ -526,11 +526,3 @@ Docker, проверьте `DATABASE_URL` в `.env` и что PostgreSQL зап�
 ## 📄 Лицензия
 
 Проект распространяется под лицензией **MIT** — см. файл [LICENSE](LICENSE).
-
-<div align="center">
-
----
-
-[⬆️ Наверх](#about)
-
-</div>
