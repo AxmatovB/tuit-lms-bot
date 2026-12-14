@@ -1,0 +1,23 @@
+[project]
+name = "tuit-lms-bot"
+version = "1.0.0"
+description = "Telegram-бот для TUIT LMS (lms.tuit.uz): расписание, предметы, пропуски, самостоятельные работы и уведомления"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: AsyncIO",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+# Только реальные ошибки: синтаксис, неопределённые имена, неиспользуемые импорты
+select = ["E9", "F"]

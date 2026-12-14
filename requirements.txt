@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  TUIT LMS Telegram bot — runtime-зависимости
+#  Поддерживаемые версии Python: 3.10 · 3.11 · 3.12 · 3.13
+#
+#  Установка:
+#      python -m pip install -r requirements.txt
+#      python -m playwright install chromium        # на Linux: --with-deps
+#
+#  Версии зафиксированы (==), чтобы результат был одинаковым в любой среде.
+#  При обновлении сначала проверьте локально, затем меняйте этот файл.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Telegram Bot API (async) + JobQueue (APScheduler для фоновых задач)
+python-telegram-bot[job-queue]==22.8
+
+# Headless Chromium: вход через OneID/QR и сбор данных со страниц LMS.
+# ВНИМАНИЕ: в Docker браузер ставится `playwright install` под эту версию.
+playwright==1.63.0
+
+# Асинхронный драйвер PostgreSQL (с пулом соединений)
+asyncpg==0.31.0
+
+# Шифрование паспорта/ПИНФЛ и cookie сессии (Fernet + PBKDF2)
+cryptography==50.0.1
+
+# Чтение файла .env
+python-dotenv==1.2.3
+
+# Увеличение QR-кода / добавление рамки
+Pillow==12.3.0
+
+# Более быстрый event loop — только Linux/macOS (на Windows не ставится,
+# бот автоматически использует стандартный цикл asyncio).
+uvloop==0.21.0; sys_platform != "win32" and platform_python_implementation == "CPython"

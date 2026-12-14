@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  TUIT LMS Telegram bot + PostgreSQL
+#
+#    cp .env.example .env        # заполните значения
+#    docker compose up -d --build
+#    docker compose logs -f bot
+#
+#  Смена версии Python:  PYTHON_VERSION=3.11 docker compose up -d --build
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    command: >
+      postgres
+      -c shared_buffers=256MB
+      -c effective_cache_size=768MB
+      -c max_connections=60
+      -c work_mem=8MB
+      -c maintenance_work_mem=64MB
+      -c synchronous_commit=off
+      -c wal_buffers=8MB
+      -c random_page_cost=1.1
+    mem_limit: 1g
+    shm_size: 256m
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD должен быть задан в .env}
+      POSTGRES_DB: ${POSTGRES_DB:-tuit_lms_bot}
+      TZ: Asia/Tashkent
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  bot:
+    build:
+      context: .
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION:-3.12}
+    image: tuit-lms-bot:py${PYTHON_VERSION:-3.12}
+    container_name: tuit-lms-bot
+    restart: unless-stopped
+    mem_limit: 2g
+    cpus: 4
+    shm_size: 512m          # для Chromium
+    init: true              # убирает зомби-процессы Chromium
+    ports:
+      # Порт health-check (только локально: "127.0.0.1:4013:4013").
+      - "${HEALTH_PORT:-4013}:4013"
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # Внутри контейнера адрес БД — всегда сервис "db".
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-tuit_lms_bot}
+      HEALTH_PORT: "4013"
+    volumes:
+      - bot_data:/app/data
+
+volumes:
+  pgdata:
+  bot_data:
