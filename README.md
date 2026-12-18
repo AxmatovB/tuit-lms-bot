@@ -265,7 +265,7 @@ sequenceDiagram
 ### 1. Клонирование и настройка
 
 ```bash
-git clone https://github.com/<username>/tuit-lms-bot.git
+git clone https://github.com/AxmatovB/tuit-lms-bot.git
 cd tuit-lms-bot
 cp .env.example .env          # Windows: copy .env.example .env
 ```
