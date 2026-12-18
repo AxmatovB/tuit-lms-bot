@@ -1,0 +1,21 @@
+# Maxfiy sozlamalar
+.env
+
+# Bot ish ma'lumotlari va bazalar
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Baza dump'lari
+*.sql
+*.dump
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
